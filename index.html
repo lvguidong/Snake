@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>贪吃蛇</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- Main Menu -->
+  <div id="menu-screen" class="screen active">
+    <div class="menu-container">
+      <h1 class="game-title">SNAKE</h1>
+      <div class="menu-buttons">
+        <button id="btn-play" class="menu-btn primary">开始游戏</button>
+        <button id="btn-leaderboard" class="menu-btn">排行榜</button>
+        <button id="btn-achievements" class="menu-btn">成就</button>
+        <button id="btn-skins" class="menu-btn">皮肤</button>
+        <button id="btn-settings" class="menu-btn">设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen">
+    <div class="game-hud">
+      <span id="score-display">分数: 0</span>
+      <span id="highscore-display">最高: 0</span>
+    </div>
+    <canvas id="game-canvas"></canvas>
+    <div class="game-controls">
+      <button id="btn-pause" class="ctrl-btn">暂停</button>
+      <button id="btn-sound" class="ctrl-btn">音效: 开</button>
+    </div>
+    <!-- Mobile D-Pad -->
+    <div id="dpad" class="dpad">
+      <button id="dpad-up" class="dpad-btn" data-dir="up"></button>
+      <button id="dpad-down" class="dpad-btn" data-dir="down"></button>
+      <button id="dpad-left" class="dpad-btn" data-dir="left"></button>
+      <button id="dpad-right" class="dpad-btn" data-dir="right"></button>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameover-screen" class="screen overlay">
+    <div class="overlay-content">
+      <h2>游戏结束</h2>
+      <p id="final-score">分数: 0</p>
+      <p id="final-length">长度: 3</p>
+      <p id="final-time">用时: 0s</p>
+      <p id="new-highscore" class="highlight" style="display:none;">新纪录!</p>
+      <div class="gameover-buttons">
+        <button id="btn-restart" class="menu-btn primary">再来一局</button>
+        <button id="btn-menu" class="menu-btn">返回菜单</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Screen -->
+  <div id="pause-screen" class="screen overlay">
+    <div class="overlay-content">
+      <h2>暂停</h2>
+      <button id="btn-resume" class="menu-btn primary">继续游戏</button>
+    </div>
+  </div>
+
+  <!-- Settings Screen -->
+  <div id="settings-screen" class="screen overlay">
+    <div class="overlay-content settings-panel">
+      <h2>设置</h2>
+      <div class="setting-group">
+        <label>速度:</label>
+        <div class="setting-options" id="speed-options">
+          <button class="setting-opt" data-value="slow">慢</button>
+          <button class="setting-opt active" data-value="medium">中</button>
+          <button class="setting-opt" data-value="fast">快</button>
+          <button class="setting-opt" data-value="extreme">极快</button>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label>网格大小:</label>
+        <div class="setting-options" id="grid-options">
+          <button class="setting-opt" data-value="15">15x15</button>
+          <button class="setting-opt active" data-value="20">20x20</button>
+          <button class="setting-opt" data-value="30">30x30</button>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label>音效:</label>
+        <div class="toggle-row">
+          <span>BGM</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-bgm" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <span>SFX</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-sfx" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+      <button id="btn-save-settings" class="menu-btn primary">保存</button>
+      <button id="btn-settings-back" class="menu-btn">返回</button>
+    </div>
+  </div>
+
+  <!-- Leaderboard Screen -->
+  <div id="leaderboard-screen" class="screen overlay">
+    <div class="overlay-content">
+      <h2>排行榜</h2>
+      <ol id="leaderboard-list"></ol>
+      <button id="btn-clear-leaderboard" class="menu-btn danger">清除记录</button>
+      <button id="btn-leaderboard-back" class="menu-btn">返回</button>
+    </div>
+  </div>
+
+  <!-- Achievements Screen -->
+  <div id="achievements-screen" class="screen overlay">
+    <div class="overlay-content">
+      <h2>成就</h2>
+      <div id="achievements-list"></div>
+      <button id="btn-achievements-back" class="menu-btn">返回</button>
+    </div>
+  </div>
+
+  <!-- Skins Screen -->
+  <div id="skins-screen" class="screen overlay">
+    <div class="overlay-content">
+      <h2>皮肤</h2>
+      <h3>蛇身皮肤</h3>
+      <div id="snake-skins" class="skins-grid"></div>
+      <h3>背景主题</h3>
+      <div id="bg-themes" class="themes-grid"></div>
+      <button id="btn-skins-back" class="menu-btn">返回</button>
+    </div>
+  </div>
+
+  <!-- Achievement Toast -->
+  <div id="achievement-toast" class="toast" style="display:none;">
+    <span class="toast-icon">&#9733;</span>
+    <div class="toast-content">
+      <span class="toast-title">成就解锁!</span>
+      <span class="toast-name" id="toast-achievement-name"></span>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/snake.js"></script>
+  <script src="js/food.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
